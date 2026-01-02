@@ -1,0 +1,28 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__n8n__n8n_list_workflows",
+      "mcp__n8n__get_node",
+      "Bash(dir \"C:\\\\Automatizaciones\\\\n8n-antigravity\\\\04-workflows\\\\MEGA_WORKFLOW_1_LEAD_LIFECYCLE\\\\02-spokes\\\\sub-a-lead-intake\" /B /S)",
+      "mcp__n8n__n8n_get_workflow",
+      "mcp__n8n__n8n_health_check",
+      "Bash(cmd /c \"type %APPDATA%\\\\Claude\\\\claude_desktop_config.json\")",
+      "Bash(powershell -Command \"[System.Environment]::GetEnvironmentVariable(''N8N_API_URL'', ''Machine'')\")",
+      "Bash(powershell -Command \"[System.Environment]::GetEnvironmentVariable(''N8N_API_URL'', ''User'')\")",
+      "Bash(reg query \"HKCU\\Environment\" /v N8N_API_URL)",
+      "Bash(reg query \"HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Environment\" /v N8N_API_URL)",
+      "Bash(powershell -Command \"$apiKey = [System.Environment]::GetEnvironmentVariable\\(''N8N_API_KEY'', ''Machine''\\); $headers = @{''X-N8N-API-KEY'' = $apiKey}; $response = Invoke-RestMethod -Uri ''https://carrilloabgd.app.n8n.cloud/api/v1/workflows'' -Headers $headers -Method Get; $response.data | Select-Object id, name, active, @{Name=''tags'';Expression={$_tags -join '', ''}} | Format-Table -AutoSize\")",
+      "mcp__n8n__validate_node",
+      "mcp__n8n__n8n_update_partial_workflow",
+      "mcp__n8n__n8n_validate_workflow",
+      "mcp__n8n__n8n_test_workflow",
+      "Bash(curl:*)",
+      "Bash(powershell -Command \"$env:N8N_API_KEY\")",
+      "Bash(powershell -Command \"Get-Content $env:APPDATA\\\\Claude\\\\claude_desktop_config.json\")",
+      "Bash(powershell -Command \"Get-Content $env:APPDATA\\Claude\\claude_desktop_config.json\")",
+      "Bash(powershell -Command:*)",
+      "Bash(cmd /c \"type %APPDATA%\\Claude\\claude_desktop_config.json\")",
+      "Bash(dir \"C:\\Automatizaciones\\n8n-antigravity\\04-workflows\\MEGA_WORKFLOW_1_LEAD_LIFECYCLE\\02-spokes\\sub-a-lead-intake\" /B /S)"
+    ]
+  }
+}
